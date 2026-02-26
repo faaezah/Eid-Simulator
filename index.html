@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Eid Day Simulator 🌙✨</title>
+
+    <style>
+        * {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+ }
+
+ body {
+     min-height: 100vh;
+     font-family: "Poppins", sans-serif;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+
+     background:
+         radial-gradient(circle at 20% 30%, rgba(200, 60, 60, 0.22), transparent 55%),
+         radial-gradient(circle at 80% 20%, rgba(40, 40, 40, 0.18), transparent 60%),
+         radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.5), transparent 55%),
+         #faf7f7;
+
+     background-attachment: fixed;
+     background-size: cover;
+
+     color: #2a2a2a;
+     padding: 20px;
+ }
+
+ .game-container {
+     width: 90vw;
+     max-width: 1200px;
+     background: #ffffff;
+     border-radius: 24px;
+     box-shadow: 0 14px 32px rgba(0,0,0,0.12);
+     border: 1.5px solid rgba(200, 60, 60, 0.35);
+     padding: 28px 32px 26px;
+     display: flex;
+     flex-direction: column;
+     gap: 18px;
+     position: relative;
+ }
+
+.crescent {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 40px;
+
+    /* make the emoji ACTUALLY yellow */
+    color: #ffd54a;
+
+    text-shadow: 0 0 10px rgba(255, 213, 74, 0.6);
+
+    opacity: 1;
+}
+
+ .header-row {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     gap: 10px;
+     flex-wrap: wrap;
+ }
+
+ h1 {
+     font-size: 26px;
+     color: rgba(200, 60, 60, 0.85);
+ }
+
+ #timer {
+     font-weight: 600;
+     color: white;
+     padding: 6px 14px;
+     border-radius: 999px;
+     background: rgba(40, 40, 40, 0.85);
+     font-size: 14px;
+ }
+
+ .content-row {
+     display: flex;
+     gap: 24px;
+     flex-wrap: wrap;
+ }
+
+ .left-panel {
+     flex: 2;
+     min-width: 260px;
+ }
+
+ .right-panel {
+     flex: 1.2;
+     min-width: 220px;
+ }
+
+ #scene-text {
+     margin-bottom: 16px;
+     font-size: 20px;
+     line-height: 1.4;
+     color: #2a2a2a;
+ }
+
+ .choices {
+     display: flex;
+     flex-direction: column;
+     gap: 10px;
+ }
+
+ .choices button {
+     width: 100%;
+     padding: 16px 16px;
+     border: none;
+     border-radius: 12px;
+     background: rgba(200, 60, 60, 0.75);
+     color: white;
+     cursor: pointer;
+     transition: 0.18s;
+     font-size: 14px;
+     text-align: left;
+ }
+
+ .choices button:hover {
+     background: rgba(40, 40, 40, 0.85);
+     transform: translateY(-1px);
+ }
+
+ .stats {
+     background: #ffffff;
+     border-radius: 16px;
+     padding: 14px 16px;
+     font-size: 14px;
+     border: 1.5px solid rgba(200, 60, 60, 0.35);
+ }
+
+ .stats h2 {
+     font-size: 16px;
+     margin-bottom: 8px;
+     color: rgba(200, 60, 60, 0.85);
+ }
+
+ .stats p {
+     margin: 4px 0;
+     display: flex;
+     justify-content: space-between;
+     color: #2a2a2a;
+ }
+
+ #fact-box {
+     margin-top: 14px;
+     background: rgba(200, 60, 60, 0.08);
+     padding: 14px 16px;
+     border-radius: 14px;
+     border: 1px solid rgba(200, 60, 60, 0.35);
+     display: none;
+ }
+
+ #fact-title {
+     font-weight: 600;
+     font-size: 14px;
+     margin-bottom: 6px;
+     color: rgba(200, 60, 60, 0.85);
+ }
+
+ #fact-text {
+     font-size: 14px;
+     line-height: 1.4;
+     margin-bottom: 10px;
+     color: #2a2a2a;
+ }
+
+ #continue-btn {
+     margin-top: 4px;
+     padding: 9px 12px;
+     width: 100%;
+     border: none;
+     border-radius: 10px;
+     background: rgba(200, 60, 60, 0.75);
+     color: white;
+     cursor: pointer;
+     font-size: 14px;
+ }
+
+ #continue-btn:hover {
+     background: rgba(40, 40, 40, 0.85);
+ }
+
+ #ending-text {
+     margin-top: 10px;
+     font-size: 16px;
+     font-weight: 500;
+     white-space: pre-line;
+     color: #2a2a2a;
+ }
+
+ @media (max-width: 700px) {
+     .game-container {
+         padding: 22px 18px 20px;
+         border-radius: 20px;
+     }
+     h1 {
+         font-size: 22px;
+     }
+     #scene-text {
+         font-size: 16px;
+     }
+ }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <div class="crescent">🌙</div>
+
+    <div class="header-row">
+        <h1>Eid Day Simulator 🌙✨</h1>
+        <div id="timer">Time: 90</div>
+    </div>
+
+    <div class="content-row">
+        <div class="left-panel">
+            <div id="scene-text">Click a choice to begin your Eid day!</div>
+
+            <div class="choices">
+                <button id="choice1"></button>
+                <button id="choice2"></button>
+                <button id="choice3"></button>
+            </div>
+            <button onclick="restartPage()">Restart</button>
+            <footer style="text-align:center; margin-top: 40px; font-size: 14px; opacity: 0.8;">
+                Programmed by <strong>Faaezah Ahmed Shaik</strong>
+            </footer>
+
+            <div id="fact-box">
+                <div id="fact-title">Eid moment explained 🌟</div>
+                <p id="fact-text"></p>
+                <button id="continue-btn">Continue</button>
+            </div>
+
+            <div id="ending-text"></div>
+        </div>
+
+        <div class="right-panel">
+            <div class="stats">
+                <h2>Your Eid vibes</h2>
+                <p><span>Patience</span> <span id="patience">5</span></p>
+                <p><span>Kindness</span> <span id="kindness">5</span></p>
+                <p><span>Community</span> <span id="community">5</span></p>
+                <p><span>Chaos</span> <span id="chaos">0</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let patience = 5;
+    let kindness = 5;
+    let community = 5;
+    let chaos = 0;
+
+    let timeLeft = 90;
+    let currentScene = 0;
+    let timerInterval = null;
+
+    function restartPage() {
+            window.location.reload();
+    }
+
+    const scenes = [
+        {
+            text: "It’s Eid morning. You wake up and hear the takbeerat (Eid prayer recitation) playing softly in the house.",
+            choices: [
+                { text: "Sit up and get ready to start your day.", effects: { patience:+1, kindness:+1 } },
+                { text: "Scroll your phone for a bit before moving.", effects: { patience:-1, chaos:+1 } },
+                { text: "Go help set up the living room for guests.", effects: { community:+1, kindness:+1 } }
+            ]
+        },
+        {
+            text: "Before Eid prayer, your family is deciding what to do first.",
+            choices: [
+                { text: "Eat a few dates before leaving.", effects: { patience:+1 } },
+                { text: "Skip food and rush straight to the masjid.", effects: { chaos:+1 } },
+                { text: "Help remind everyone about Zakat al-Fitr (charity) being given.", effects: { community:+1, kindness:+1 } }
+            ]
+        },
+        {
+            text: "You arrive at the Eid prayer area. It’s crowded and buzzing with energy.",
+            choices: [
+                { text: "Greet people you recognize with 'Eid Mubarak' (Happy eid) and a smile.", effects: { community:+2, kindness:+1 } },
+                { text: "Stick close to your family quietly.", effects: { patience:+1 } },
+                { text: "Look around and take in the diversity of everyone’s outfits and cultures.", effects: { community:+1 } }
+            ]
+        },
+        {
+            text: "After prayer, people are hugging and saying 'Eid Mubarak'.",
+            choices: [
+                { text: "Join the line to greet the imam or community leaders.", effects: { community:+1 } },
+                { text: "Find your friends and take a group Eid photo.", effects: { community:+1, chaos:+1 } },
+                { text: "Help a younger kid find their parents in the crowd.", effects: { kindness:+2 } }
+            ]
+        },
+        {
+            text: "You’re back home. The table is full of Eid breakfast food.",
+            choices: [
+                { text: "Help serve food to elders first.", effects: { kindness:+2, community:+1 } },
+                { text: "Make a plate and sit with your siblings, joking and laughing.", effects: { community:+1, chaos:+1 } },
+                { text: "Take a moment to appreciate the different cultural dishes on the table.", effects: { patience:+1 } }
+            ]
+        },
+        {
+            text: "Later in the day, relatives and friends start visiting (or calling if they’re far).",
+            choices: [
+                { text: "Offer guests sweets and ask how their Eid is going.", effects: { kindness:+1, community:+1 } },
+                { text: "Join a video call with family in another country.", effects: { community:+2 } },
+                { text: "Help clean up between guests so the house doesn’t explode into chaos.", effects: { patience:+1, chaos:-1 } }
+            ]
+        },
+        {
+            text: "It’s Eidi time. Money, gifts, and envelopes appear.",
+            choices: [
+                { text: "Give some of your Eid money/gift to a charity or someone in need.", effects: { kindness:+2, community:+1 } },
+                { text: "Share some of your Eid money/gift with younger siblings or cousins.", effects: { kindness:+1 } },
+                { text: "Save your Eid money/gift carefully for something meaningful later.", effects: { patience:+1 } }
+            ]
+        }
+    ];
+
+    // facts[sceneIndex][choiceIndex]
+    const facts = [
+        [
+            "Many families like to start Eid morning by remembering Allah and listening to the takbeerat. It sets a peaceful, grateful tone for the whole day.",
+            "Phones are a big part of modern life, but Eid is traditionally a day of being present with family and community.",
+            "In a lot of cultures, preparing the house for guests is a huge part of Eid. Hospitality is a big value."
+        ],
+        [
+            "On Eid al-Fitr, it’s a Sunnah - a good habit -  to eat something (often dates) before the prayer to show that the month of fasting has ended.",
+            "Some families rush, but traditionally Eid is meant to be calm and joyful, not stressful.",
+            "Zakat al-Fitr is given so that everyone, especially those in need, can also enjoy Eid with dignity and food."
+        ],
+        [
+            "Eid prayer is one of the most community-filled moments of the year. People of different backgrounds, cultures, and ages all gather in one place.",
+            "Some people feel shy in big crowds, and that’s okay. Just being there is part of the experience.",
+            "Eid looks different around the world. Clothes, languages, and styles change, but the joy and togetherness are shared."
+        ],
+        [
+            "Greeting others with 'Eid Mubarak' is a way of spreading joy and making people feel seen and included.",
+            "Taking photos has become a modern Eid tradition. For many, it’s a way to remember the day and share it with friends.",
+            "Helping kids or anyone who’s lost or overwhelmed reflects the spirit of mercy and care that Eid is meant to carry."
+        ],
+        [
+            "Eid breakfast is a big deal in many cultures. Some have sweet dishes, others savory, but it’s almost always shared.",
+            "Laughing and joking with siblings or cousins is a huge part of Eid memories for many people.",
+            "Different families bring different cultural foods to the table. Eid is often a mix of religion, culture, and family traditions."
+        ],
+        [
+            "Visiting and hosting are core parts of Eid in many communities. It’s about reconnecting and checking in on each other.",
+            "For families spread across countries, video calls have become a new way to keep Eid feeling connected.",
+            "Helping with cleanup is underrated but essential. It keeps the day from becoming overwhelming for whoever is hosting."
+        ],
+        [
+            "Eidi is a cultural tradition in many places, not a religious requirement, but it reflects generosity and joy.",
+            "Sharing Eidi with younger kids can make them feel special and included in the celebration.",
+            "Some people save their Eidi for something meaningful—books, trips, charity, or a long-term goal."
+        ]
+    ];
+
+    function updateStats(effects) {
+        patience += effects.patience || 0;
+        kindness += effects.kindness || 0;
+        community += effects.community || 0;
+        chaos += effects.chaos || 0;
+
+        document.getElementById("patience").textContent = patience;
+        document.getElementById("kindness").textContent = kindness;
+        document.getElementById("community").textContent = community;
+        document.getElementById("chaos").textContent = chaos;
+    }
+
+    function loadScene() {
+        const sceneTextEl = document.getElementById("scene-text");
+        const choicesContainer = document.querySelector(".choices");
+        const factBox = document.getElementById("fact-box");
+        const endingText = document.getElementById("ending-text");
+
+        endingText.textContent = "";
+
+        if (currentScene >= scenes.length) {
+            endGame();
+            return;
+        }
+
+        const scene = scenes[currentScene];
+        sceneTextEl.textContent = scene.text;
+        factBox.style.display = "none";
+
+        document.getElementById("choice1").style.display = "block";
+        document.getElementById("choice2").style.display = "block";
+        document.getElementById("choice3").style.display = "block";
+
+        document.getElementById("choice1").textContent = scene.choices[0].text;
+        document.getElementById("choice2").textContent = scene.choices[1].text;
+        document.getElementById("choice3").textContent = scene.choices[2].text;
+
+        document.getElementById("choice1").onclick = () => handleChoice(0);
+        document.getElementById("choice2").onclick = () => handleChoice(1);
+        document.getElementById("choice3").onclick = () => handleChoice(2);
+    }
+
+    function handleChoice(choiceIndex) {
+        const scene = scenes[currentScene];
+        const effects = scene.choices[choiceIndex].effects || {};
+        updateStats(effects);
+        showFact(currentScene, choiceIndex);
+    }
+
+    function showFact(sceneIndex, choiceIndex) {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        const factText = facts[sceneIndex][choiceIndex] || "";
+        document.getElementById("fact-text").textContent = factText;
+        document.getElementById("fact-box").style.display = "block";
+
+        document.getElementById("choice1").style.display = "none";
+        document.getElementById("choice2").style.display = "none";
+        document.getElementById("choice3").style.display = "none";
+
+        document.getElementById("continue-btn").onclick = () => {
+            document.getElementById("fact-box").style.display = "none";
+            currentScene++;
+            if (timeLeft > 0) {
+                startTimer();
+            }
+            loadScene();
+        };
+    }
+
+    function endGame() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        document.getElementById("scene-text").textContent = "Eid Day Complete! 🎉";
+
+        document.getElementById("choice1").style.display = "none";
+        document.getElementById("choice2").style.display = "none";
+        document.getElementById("choice3").style.display = "none";
+        document.getElementById("fact-box").style.display = "none";
+
+        let ending = "";
+
+        if (kindness >= 9) ending = "You spread so much kindness today. Your Eid energy made people feel seen and cared for. 💛";
+        else if (community >= 9) ending = "You were the heart of the community today. Eid felt more connected because of you. 🌙";
+        else if (patience >= 9) ending = "You handled the chaos of Eid with calm and grace. Patience level: legendary. ✨";
+        else if (chaos >= 7) ending = "Your Eid was chaotic but unforgettable. Honestly? That’s also a very real Eid experience. 😅";
+        else ending = "You had a balanced Eid — some calm, some chaos, lots of memories. Eid Mubarak! 🎉";
+
+        document.getElementById("ending-text").textContent = ending;
+    }
+
+    function startTimer() {
+        if (timerInterval) return;
+
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById("timer").textContent = "Time: " + timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                endGame();
+            }
+        }, 1000);
+
+
+    }
+
+
+    // Start game
+    loadScene();
+    startTimer();
+
+
+</script>
+
+
+</body>
+</html>
